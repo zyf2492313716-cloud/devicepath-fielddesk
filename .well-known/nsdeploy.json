@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fielddesk",
+      "front_man": "field_desk_assistant",
+      "aliases": [
+        "fielddesk",
+        "field_desk_assistant"
+      ],
+      "url": "fielddesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

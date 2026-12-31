@@ -1,0 +1,79 @@
+{
+  "brand": "DevicePath Field Desk",
+  "networks": [
+    {
+      "name": "fielddesk",
+      "front_man": "field_desk_assistant",
+      "hocon": "./fielddesk.network.json",
+      "description": "A small front desk that sends a medical-device description to DevicePath's own assistant, after the visitor agrees, and explains the result.",
+      "tags": [
+        "agentified-website",
+        "agent-to-agent",
+        "medical-device"
+      ],
+      "sample_queries": [
+        "Ask DevicePath what NMPA class a home-use blood glucose meter would get.",
+        "Ask DevicePath whether a massage gun is a medical device at all.",
+        "What should I bring to DevicePath?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://zyf2492313716-cloud.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only DevicePath at https://zyf2492313716-cloud.github.io, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fielddesk",
+    "front_man": "field_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a2f12",
+    "accent": "#1c5641"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fielddesk",
+        "front_man": "field_desk_assistant",
+        "aliases": [
+          "fielddesk",
+          "field_desk_assistant"
+        ],
+        "url": "fielddesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state"
+    ]
+  }
+}

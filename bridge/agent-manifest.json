@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "fielddesk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

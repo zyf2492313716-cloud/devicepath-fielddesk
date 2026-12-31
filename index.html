@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>DevicePath Field Desk</title>
+    <link rel="icon" href="data:,">
+    <script type="module" src="site.js"></script>
+    <style>
+      :root { --ink: #1c1a17; --paper: #f7f2e8; --accent: #7a2f12; --green: #1c5641; --line: #d9cfbf; }
+      body { margin: 0 auto; max-width: 1080px; padding: 28px 18px 60px; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+      header { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 24px; }
+      h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
+      .tag { display: inline-block; font: 12px/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); border: 1px solid var(--line); padding: 5px 8px; border-radius: 999px; }
+      .lead { color: #4f4a42; max-width: 760px; }
+      .callout { background: #fffaf1; border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin: 18px 0 24px; }
+      .callout a { color: var(--accent); font-weight: 650; }
+      .assistant { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: #fffdf8; }
+      .assistant-note { font-size: 13px; color: #5f584f; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+      .step { background: #fffdf8; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+      .step b { display: block; color: var(--green); margin-bottom: 3px; }
+      .recorded { margin: 22px 0 24px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf8; padding: 16px 18px; }
+      .recorded h2 { margin: 0 0 4px; font-size: 20px; }
+      .recorded p { margin: 6px 0; color: #4f4a42; }
+      .recorded-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+      .recorded figure { margin: 0; }
+      .recorded img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+      .recorded figcaption { font-size: 13px; color: #5f584f; margin-top: 4px; }
+      .recorded blockquote { margin: 8px 0; padding: 10px 12px; background: var(--paper); border-left: 3px solid var(--green); font: 14px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+      @media (max-width: 700px) { .recorded-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="tag">peer-agent demo</span>
+      <h1>DevicePath Field Desk</h1>
+      <p class="lead">This small site does not classify anything itself. It helps you write one clear device description, then asks <a href="https://zyf2492313716-cloud.github.io/devicepath/">DevicePath's own assistant</a> to run the NMPA precheck after you approve a consent card.</p>
+    </header>
+    <div class="callout">
+      <strong>Open DevicePath directly:</strong> <a href="https://zyf2492313716-cloud.github.io/devicepath/">zyf2492313716-cloud.github.io/devicepath/</a><br>
+      Cross-site call: this page on a different origin asks DevicePath for its published network, runs its bridge, and sends the request only after your consent.
+    </div>
+    <div class="steps">
+      <div class="step"><b>1. Describe</b>What it is, what it is for, where it touches the body, and any diagnostic claim.</div>
+      <div class="step"><b>2. Approve</b>A consent card shows the exact request before anything is sent to DevicePath.</div>
+      <div class="step"><b>3. Read</b>You get the band, closest catalogue entry, confidence, claim risk and first dossier items.</div>
+    </div>
+    <section class="recorded" aria-labelledby="recorded-heading">
+      <h2 id="recorded-heading">Recorded cross-origin run</h2>
+      <p>This run was recorded from this page while it was served on <code>raw.githack.com</code>, calling DevicePath on <code>zyf2492313716-cloud.github.io</code>, with a real model and no pre-filled answer. The page now lives in its own repository at <code>zyf2492313716-cloud.github.io/devicepath-fielddesk</code>; it is still a different origin from DevicePath, so the same consent card appears. The live assistant below needs your own provider key; the transcript shows what a run returns.</p>
+      <div class="recorded-grid">
+        <figure><img src="recorded/peer-consent.png" alt="Consent card naming DevicePath and the exact request before the call"><figcaption>Consent card before the call. Nothing is sent to DevicePath until Allow.</figcaption></figure>
+        <figure><img src="recorded/peer-result.png" alt="Field Desk answer with Class II, catalogue code 22-02-02 and dossier items"><figcaption>Answer from DevicePath's bridge: Class II, catalogue 22-02-02, medium confidence, claim risk none flagged.</figcaption></figure>
+      </div>
+      <p><strong>Request approved on the card</strong></p>
+      <blockquote>What NMPA class would a home-use blood glucose meter get, a device used by patients at home to measure blood glucose from a finger-prick blood sample?</blockquote>
+      <p><strong>Returned</strong></p>
+      <blockquote>Class II · registration
+Catalogue: 22-02-02 血糖及血糖相关参数分析仪器
+Confidence: Medium (family match)
+Claim risk: none flagged
+First dossier items: product technical requirements and a type-test report; a clinical evaluation dossier; quality management system inspection materials.</blockquote>
+      <p>Live run: use the assistant below after entering an OpenAI-compatible provider key in its settings; the same consent card appears first.</p>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Field Desk</h2>
+      <p class="assistant-note">Your messages go to the AI provider you choose in the settings below. DevicePath receives only the request text you approve on the consent card.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </body>
+</html>
